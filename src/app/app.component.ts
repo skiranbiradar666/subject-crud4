@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { SpinnerService } from './shared/services/spinner.service';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +8,14 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'subject-crud4';
+
+   private _spinnerservice = inject(SpinnerService)
+
+  isLoading : boolean = false
+
+ ngOnInit(): void {
+   this._spinnerservice.spinnerSubObs$.subscribe(flag => {
+    this.isLoading = flag
+   })
+ }
 }

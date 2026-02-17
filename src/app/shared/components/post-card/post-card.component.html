@@ -1,0 +1,26 @@
+
+
+
+<div class="row">
+   
+    <div class="col-md-4 mt-4" *ngFor="let post of postArr; trackBy : trackByPostId">
+
+        <div class="card h-100 mb-4 border border-dark shadow-sm">
+            <div class="card-header post-header">
+                <h3 class="m-0"><strong>{{post.title}}</strong></h3>
+            </div>
+            <div class="card-body">
+                <p class="m-0"><strong>{{post.content}}</strong></p>
+            </div>
+            <div class="card-footer d-flex justify-content-between post-footer">
+                <button 
+                (click)="onEdit(post)"
+                mat-raised-button color="accent">Edit</button>
+                <button 
+                (click)="onRemove(post.id)"
+                mat-raised-button color="warn">Remove</button>
+            </div>
+        </div>
+    </div>
+</div>
+
